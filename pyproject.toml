@@ -1,0 +1,26 @@
+[project]
+name = "job-automation"
+version = "0.1.0"
+description = "Local company onboarding and job retrieval"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28,<0.29",
+    "playwright>=1.51,<2",
+    "protego>=0.4,<0.7",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.10,<3",
+    "tldextract>=5.1,<6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+job-automation = "job_automation.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
